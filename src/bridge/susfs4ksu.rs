@@ -465,12 +465,12 @@ mod tests {
         let dir = TempDir::new().unwrap();
         let path = dir.path().join("sus_path.txt");
         let mut f = fs::File::create(&path).unwrap();
-        f.write_all(b"/data/adb/modules\n").unwrap();
+        f.write_all(b"/data/adb/pmods\n").unwrap();
 
         ensure_txt_files(dir.path()).unwrap();
 
         let content = fs::read_to_string(&path).unwrap();
-        assert_eq!(content, "/data/adb/modules\n");
+        assert_eq!(content, "/data/adb/pmods\n");
     }
 
     #[test]

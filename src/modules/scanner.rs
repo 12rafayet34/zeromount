@@ -42,7 +42,7 @@ pub const SUPPORTED_PARTITIONS: &[&str] = &[
 
 const BLACKLISTED_NAMES: &[&str] = &["meta-zeromount", ".", "..", "lost+found"];
 
-/// Scan /data/adb/modules/ for active modules, classify files, detect conflicts.
+/// Scan /data/adb/pmods/ for active modules, classify files, detect conflicts.
 /// Returns modules sorted reverse-alphabetically (last-installed wins on conflict).
 pub fn scan_modules(modules_dir: &Path, opts: &ScanOptions) -> Result<Vec<ScannedModule>> {
     let entries: Vec<PathBuf> = fs::read_dir(modules_dir)

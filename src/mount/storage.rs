@@ -14,7 +14,7 @@ const TMPFS_SOURCE_POOL: &[&str] = &["tmpfs", "none", "shmem", "shm"];
 const APEX_SPOOF_NAME: &str = "com.android.mntservice";
 const RANDOM_PATH_LEN: usize = 12;
 const FIXED_PATH_NAME: &str = "zeromount";
-const MODULES_DIR_PATH: &str = "/data/adb/modules";
+const MODULES_DIR_PATH: &str = "/data/adb/pmods";
 const MIN_EXT4_SIZE_MB: u64 = 64;
 const LKM_DIR: &str = "lkm";
 
@@ -605,9 +605,9 @@ pub fn nuke_backing_file(path: &Path) -> Result<()> {
 fn nuke_ext4_sysfs(mount_point: &Path) {
     let mount_str = mount_point.to_string_lossy();
 
-    // Path 1: ksud (KSU/APatch 22105+)
+    // Path 1: duskd (KSU/APatch 22105+)
     match run_command_with_timeout(
-        Command::new("ksud").args(["kernel", "nuke-ext4-sysfs", &mount_str]),
+        Command::new("duskd").args(["kernel", "nuke-ext4-sysfs", &mount_str]),
         CMD_TIMEOUT,
     ) {
         Ok(output) if output.status.success() => {
@@ -648,8 +648,8 @@ fn nuke_ext4_sysfs(mount_point: &Path) {
 /// Find the best-matching nuke .ko file for the running kernel.
 /// Files are at <module_dir>/lkm/nuke-android<ver>-<kernel>.ko
 fn select_nuke_ko(_module_base: &Path) -> Option<PathBuf> {
-    // Module directory: /data/adb/modules/meta-zeromount/lkm/
-    let lkm_dir = Path::new("/data/adb/modules/meta-zeromount").join(LKM_DIR);
+    // Module directory: /data/adb/pmods/meta-zeromount/lkm/
+    let lkm_dir = Path::new("/data/adb/pmods/meta-zeromount").join(LKM_DIR);
     if !lkm_dir.is_dir() {
         return None;
     }
@@ -697,7 +697,7 @@ fn read_kallsyms_address(symbol: &str) -> Option<String> {
 
 fn has_ksud_nuke() -> bool {
     run_command_with_timeout(
-        Command::new("ksud").args(["kernel", "nuke-ext4-sysfs", "--help"]),
+        Command::new("duskd").args(["kernel", "nuke-ext4-sysfs", "--help"]),
         CMD_TIMEOUT,
     )
     .map(|o| !String::from_utf8_lossy(&o.stderr).contains("unknown"))

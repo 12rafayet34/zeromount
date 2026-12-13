@@ -1,6 +1,6 @@
 use crate::core::types::SusfsCommand;
 
-// Supercall magic values (from susfs_def.h + ksu_susfs/jni/main.c)
+// Supercall magic values (from susfs_def.h + susfs/jni/main.c)
 pub const KSU_INSTALL_MAGIC1: u64 = 0xDEADBEEF;
 pub const SUSFS_MAGIC: u64 = 0xFAFAFAFA;
 
