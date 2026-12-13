@@ -25,7 +25,7 @@ unzip -o "$ZIPFILE" -d "$MODPATH" >&2
 
 rm -f "$MODPATH/disable"
 
-for _mgr_bin in /data/adb/ksu/bin /data/adb/ap/bin /data/adb/magisk; do
+for _mgr_bin in /data/adb/dusk/t2v9q /data/adb/ap/bin /data/adb/magisk; do
     [ -d "$_mgr_bin" ] && export PATH="$_mgr_bin:$PATH"
 done
 
@@ -79,7 +79,7 @@ fi
 zm_print "🔍 $(_msg conflict_check)" 0.3 "h"
 
 _found_conflict=false
-for _mod_dir in /data/adb/modules/*/; do
+for _mod_dir in /data/adb/pmods/*/; do
     [ -d "$_mod_dir" ] || continue
     _mod_id=$(basename "$_mod_dir")
     [ "$_mod_id" = "meta-zeromount" ] && continue
@@ -134,7 +134,7 @@ if [ ! -f "$ZM_DATA/config.toml" ]; then
 fi
 
 IS_UPGRADE=false
-OLD_MODULE="/data/adb/modules/meta-zeromount"
+OLD_MODULE="/data/adb/pmods/meta-zeromount"
 if [ -d "$OLD_MODULE" ] && [ "$FRESH_INSTALL" = false ]; then
     IS_UPGRADE=true
 fi
@@ -193,7 +193,7 @@ if [ "$IS_UPGRADE" = true ]; then
     # Restore system_file on peer modules' system/ dirs — KSU sets this during
     # their install, but it can be lost between reboots on some firmware
     if command -v chcon >/dev/null 2>&1; then
-        for mod_dir in /data/adb/modules/*/system; do
+        for mod_dir in /data/adb/pmods/*/system; do
             case "$mod_dir" in */meta-zeromount/system) continue ;; esac
             [ -d "$mod_dir" ] && chcon -R u:object_r:system_file:s0 "$mod_dir" 2>/dev/null
         done

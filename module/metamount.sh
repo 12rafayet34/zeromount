@@ -8,7 +8,7 @@ LOG="zeromount"
 # Single-instance lock -- KSU metamodule mode can double-fire.
 # noclobber makes the redirect use O_CREAT|O_EXCL, which is atomic.
 LOCKFILE="/dev/zeromount_metamount_lock"
-( set -o noclobber; > "$LOCKFILE" ) 2>/dev/null || { ksud kernel notify-module-mounted 2>/dev/null; exit 0; }
+( set -o noclobber; > "$LOCKFILE" ) 2>/dev/null || { duskd kernel notify-module-mounted 2>/dev/null; exit 0; }
 
 echo "$LOG: metamount.sh entered (post-fs-data)" > /dev/kmsg 2>/dev/null
 
@@ -36,5 +36,5 @@ else
 fi
 
 echo "$LOG: calling notify-module-mounted" > /dev/kmsg 2>/dev/null
-ksud kernel notify-module-mounted 2>/dev/null
+duskd kernel notify-module-mounted 2>/dev/null
 exit 0

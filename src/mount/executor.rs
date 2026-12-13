@@ -352,7 +352,7 @@ pub fn manage_skip_mount_flags(modules: &[ScannedModule], mode: RootMountMode) {
         return;
     }
 
-    let modules_base = Path::new("/data/adb/modules");
+    let modules_base = Path::new("/data/adb/pmods");
     let mut flagged = Vec::new();
 
     for module in modules {

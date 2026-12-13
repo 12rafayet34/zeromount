@@ -8,7 +8,7 @@ use crate::bridge::BridgeValues;
 use crate::core::config::ZeroMountConfig;
 use crate::core::types::{ExternalSusfsModule, RuntimeState};
 
-const MODULES_DIR: &str = "/data/adb/modules";
+const MODULES_DIR: &str = "/data/adb/pmods";
 const EXCLUSION_FILE: &str = "/data/adb/zeromount/.exclusion_list";
 const EXCLUSION_META: &str = "/data/adb/zeromount/.exclusion_meta.json";
 const ACTIVITY_LOG: &str = "/data/adb/zeromount/activity.log";
@@ -111,7 +111,7 @@ pub fn handle_webui_init() -> Result<()> {
         enabled: config.guard.enabled,
         recovery_lockout: crate::guard::recovery::is_locked_out(),
         bootcount: ZeroMountConfig::read_bootcount(),
-        disabled: std::path::Path::new("/data/adb/modules/meta-zeromount/disable").exists(),
+        disabled: std::path::Path::new("/data/adb/pmods/meta-zeromount/disable").exists(),
         last_recovery,
     };
 
@@ -320,7 +320,7 @@ fn build_module_list(rules: &[WebUiRule]) -> Vec<WebUiModule> {
     let loaded_module_paths: std::collections::HashSet<String> = rules
         .iter()
         .filter_map(|r| {
-            // source looks like /data/adb/modules/<name>/system/... — extract base path
+            // source looks like /data/adb/pmods/<name>/system/... — extract base path
             let parts: Vec<&str> = r.source.splitn(6, '/').collect();
             if parts.len() >= 5 {
                 Some(format!("/{}/{}/{}/{}", parts[1], parts[2], parts[3], parts[4]))
@@ -373,7 +373,7 @@ fn build_module_list(rules: &[WebUiRule]) -> Vec<WebUiModule> {
             .flatten()
             .unwrap_or_else(|| name_os.clone());
 
-        let module_path = format!("/data/adb/modules/{name_os}");
+        let module_path = format!("/data/adb/pmods/{name_os}");
         let is_loaded = loaded_module_paths.contains(&module_path);
 
         modules.push(WebUiModule {

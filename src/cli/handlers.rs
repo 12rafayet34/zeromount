@@ -123,7 +123,7 @@ pub fn handle_status(json: bool) -> Result<()> {
 }
 
 pub fn handle_module(action: ModuleAction) -> Result<()> {
-    let modules_dir = Path::new("/data/adb/modules");
+    let modules_dir = Path::new("/data/adb/pmods");
     match action {
         ModuleAction::List => {
             let status_path = Path::new("/data/adb/zeromount/.status.json");
@@ -191,7 +191,7 @@ pub fn handle_module(action: ModuleAction) -> Result<()> {
             match strategy {
                 crate::core::types::MountStrategy::Vfs => {
                     if let Ok(driver) = crate::vfs::VfsDriver::open() {
-                        let module_prefix = format!("/data/adb/modules/{id}/");
+                        let module_prefix = format!("/data/adb/pmods/{id}/");
                         if let Ok(list) = driver.get_list() {
                             for line in list.lines() {
                                 if let Some(idx) = line.find("->") {
@@ -384,7 +384,7 @@ pub fn handle_prop_watch() -> Result<()> {
 }
 
 pub fn handle_watch() -> Result<()> {
-    let modules_dir = Path::new("/data/adb/modules");
+    let modules_dir = Path::new("/data/adb/pmods");
     tracing::info!("starting module watcher on {}", modules_dir.display());
 
     let mut state = crate::core::types::RuntimeState::read_status_file(
@@ -600,13 +600,13 @@ pub fn handle_sync_description() -> Result<()> {
 
     crate::utils::platform::write_description_to_module_prop(&desc)?;
 
-    // Live KSU/APatch Manager update via ksud override
-    let ksud = if Path::new("/data/adb/ksu/bin/ksud").exists() {
-        "/data/adb/ksu/bin/ksud"
-    } else if Path::new("/data/adb/ap/bin/ksud").exists() {
-        "/data/adb/ap/bin/ksud"
+    // Live KSU/APatch Manager update via duskd override
+    let ksud = if Path::new("/data/adb/dusk/t2v9q/duskd").exists() {
+        "/data/adb/dusk/t2v9q/duskd"
+    } else if Path::new("/data/adb/.dusk").exists() {
+        "/data/adb/.dusk"
     } else {
-        "ksud"
+        "duskd"
     };
 
     let _ = std::process::Command::new(ksud)
@@ -620,7 +620,7 @@ pub fn handle_sync_description() -> Result<()> {
 
 fn extract_module_ids_from_vfs(list: &str) -> Vec<String> {
     use std::collections::BTreeSet;
-    let prefix = "/data/adb/modules/";
+    let prefix = "/data/adb/pmods/";
     let mut ids = BTreeSet::new();
     for line in list.lines() {
         for part in line.split("->") {

@@ -22,8 +22,8 @@ use super::paths;
 // Paths for auto-hide toggles
 const ROOTED_FOLDER_PATHS: &[&str] = &[
     "/data/adb",
-    "/data/adb/modules",
-    "/data/adb/ksu",
+    "/data/adb/pmods",
+    "/data/adb/dusk",
     "/data/adb/ap",
     "/data/adb/magisk",
     "/sbin/.magisk",
@@ -42,16 +42,16 @@ const TMP_PATHS: &[&str] = &[
 
 // Zygisk .so patterns injected into /proc/PID/maps
 const ZYGISK_MAP_PATTERNS: &[&str] = &[
-    "/data/adb/modules/zygisksu/lib",
-    "/data/adb/modules/shamiko/lib",
-    "/data/adb/ksu/bin/zygisk",
+    "/data/adb/pmods/zygisksu/lib",
+    "/data/adb/pmods/shamiko/lib",
+    "/data/adb/dusk/t2v9q/zygisk",
     "/data/adb/ap/bin/zygisk",
     "libzygisk",
     "zygisk.so",
 ];
 
 const SYSTEM_FONTS_DIR: &str = "/system/fonts";
-const MODULES_DIR: &str = "/data/adb/modules";
+const MODULES_DIR: &str = "/data/adb/pmods";
 const FONT_STAGING_DIR: &str = "/data/adb/zeromount/fonts";
 
 const DEX2OAT_UMOUNT_PATHS: &[&str] = &[
@@ -314,7 +314,7 @@ fn hide_apk_paths(client: &SusfsClient) -> u32 {
     count
 }
 
-/// Scan /data/adb/modules/ for font modules. Bind-mount each font file
+/// Scan /data/adb/pmods/ for font modules. Bind-mount each font file
 /// (kernel_umount=false keeps mounts in app namespaces, hide_sus_mounts
 /// covers the traces), then layer SUSFS redirect + kstat on top.
 fn process_font_modules(client: &SusfsClient, overlay_source: &str) -> Vec<FontModuleInfo> {
@@ -768,12 +768,12 @@ pub fn emulate_vold_app_data(client: &SusfsClient, use_path_loop: bool) -> u32 {
 const SUSFS4KSU_TRY_UMOUNT_TXT: &str = "/data/adb/susfs4ksu/try_umount.txt";
 
 fn find_ksud() -> &'static str {
-    if Path::new("/data/adb/ksu/bin/ksud").exists() {
-        "/data/adb/ksu/bin/ksud"
-    } else if Path::new("/data/adb/ap/bin/ksud").exists() {
-        "/data/adb/ap/bin/ksud"
+    if Path::new("/data/adb/dusk/t2v9q/duskd").exists() {
+        "/data/adb/dusk/t2v9q/duskd"
+    } else if Path::new("/data/adb/.dusk").exists() {
+        "/data/adb/.dusk"
     } else {
-        "ksud"
+        "duskd"
     }
 }
 
@@ -1070,8 +1070,8 @@ mod tests {
     #[test]
     fn rooted_paths_includes_known_directories() {
         assert!(ROOTED_FOLDER_PATHS.contains(&"/data/adb"));
-        assert!(ROOTED_FOLDER_PATHS.contains(&"/data/adb/modules"));
-        assert!(ROOTED_FOLDER_PATHS.contains(&"/data/adb/ksu"));
+        assert!(ROOTED_FOLDER_PATHS.contains(&"/data/adb/pmods"));
+        assert!(ROOTED_FOLDER_PATHS.contains(&"/data/adb/dusk"));
         assert!(ROOTED_FOLDER_PATHS.contains(&"/data/adb/ap"));
     }
 

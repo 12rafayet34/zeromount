@@ -4,7 +4,7 @@ use anyhow::{Context, Result};
 
 use crate::core::types::{RootManager, RootMountMode};
 
-const ZEROMOUNT_MODULE_DIR: &str = "/data/adb/modules/meta-zeromount";
+const ZEROMOUNT_MODULE_DIR: &str = "/data/adb/pmods/meta-zeromount";
 
 // -- KernelSU --
 
@@ -16,17 +16,17 @@ impl RootManager for KsuManager {
     }
 
     fn base_dir(&self) -> &Path {
-        Path::new("/data/adb/ksu/")
+        Path::new("/data/adb/dusk/")
     }
 
     fn busybox_path(&self) -> PathBuf {
-        PathBuf::from("/data/adb/ksu/bin/busybox")
+        PathBuf::from("/data/adb/dusk/t2v9q/busybox")
     }
 
     fn susfs_binary_paths(&self) -> Vec<PathBuf> {
         vec![
-            PathBuf::from("/data/adb/ksu/bin/ksu_susfs"),
-            PathBuf::from("/data/adb/modules/meta-zeromount/ksu_susfs"),
+            PathBuf::from("/data/adb/dusk/t2v9q/susfs"),
+            PathBuf::from("/data/adb/pmods/meta-zeromount/susfs"),
         ]
     }
 
@@ -35,7 +35,7 @@ impl RootManager for KsuManager {
     }
 
     fn mount_mode(&self) -> RootMountMode {
-        if Path::new("/data/adb/ksu/.nomount").exists() {
+        if Path::new("/data/adb/dusk/.nomount").exists() {
             return RootMountMode::BindMount;
         }
         RootMountMode::Metamodule
@@ -61,8 +61,8 @@ impl RootManager for APatchManager {
 
     fn susfs_binary_paths(&self) -> Vec<PathBuf> {
         vec![
-            PathBuf::from("/data/adb/ap/bin/ksu_susfs"),
-            PathBuf::from("/data/adb/modules/meta-zeromount/ksu_susfs"),
+            PathBuf::from("/data/adb/ap/bin/susfs"),
+            PathBuf::from("/data/adb/pmods/meta-zeromount/susfs"),
         ]
     }
 
@@ -154,7 +154,7 @@ pub fn detect_root_manager() -> Result<Box<dyn RootManager>> {
     }
 
     // Filesystem fallback
-    if Path::new("/data/adb/ksu/").exists() {
+    if Path::new("/data/adb/dusk/").exists() {
         return Ok(Box::new(KsuManager));
     }
 

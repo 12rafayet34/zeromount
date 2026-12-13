@@ -659,7 +659,7 @@ mod tests {
     fn make_module(id: &str, files: Vec<(&str, ModuleFileType)>) -> ScannedModule {
         ScannedModule {
             id: id.to_string(),
-            path: PathBuf::from(format!("/data/adb/modules/{}", id)),
+            path: PathBuf::from(format!("/data/adb/pmods/{}", id)),
             files: files
                 .into_iter()
                 .map(|(path, ft)| ModuleFile {

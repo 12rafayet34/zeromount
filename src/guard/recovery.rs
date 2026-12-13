@@ -5,7 +5,7 @@ use std::process::Command;
 
 use crate::core::config::ZeroMountConfig;
 
-const MODULE_DIR: &str = "/data/adb/modules/meta-zeromount";
+const MODULE_DIR: &str = "/data/adb/pmods/meta-zeromount";
 const ACTIVITY_LOG: &str = "/data/adb/zeromount/activity.log";
 const RECOVERY_LOCKOUT: &str = "/data/adb/zeromount/.recovery_lockout";
 

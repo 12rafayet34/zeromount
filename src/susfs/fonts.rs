@@ -340,7 +340,7 @@ mod tests {
     fn font_redirect_result_defaults() {
         let r = FontRedirectResult {
             target: "/system/fonts/Roboto.ttf".to_string(),
-            replacement: "/data/adb/modules/font_mod/system/fonts/Roboto.ttf".to_string(),
+            replacement: "/data/adb/pmods/font_mod/system/fonts/Roboto.ttf".to_string(),
             kstat_redirect: false,
             path_hidden: false,
         };

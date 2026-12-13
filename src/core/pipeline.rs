@@ -11,7 +11,7 @@ use super::types::{
 };
 
 
-const MODULES_DIR: &str = "/data/adb/modules";
+const MODULES_DIR: &str = "/data/adb/pmods";
 const STATUS_JSON_PATH: &str = "/data/adb/zeromount/.status.json";
 
 pub struct MountController<S> {
@@ -783,7 +783,7 @@ pub fn run_pipeline_with_bootloop_guard(config: ZeroMountConfig) -> Result<Runti
     if ZeroMountConfig::check_bootloop()? {
         warn!("previous boot failed, disabling zeromount");
 
-        let _ = std::fs::File::create("/data/adb/modules/meta-zeromount/disable");
+        let _ = std::fs::File::create("/data/adb/pmods/meta-zeromount/disable");
         let _ = crate::utils::platform::write_description_to_module_prop(
             "\u{26a0}\u{fe0f} Disabled — previous boot failed. Re-enable manually.",
         );

@@ -60,7 +60,7 @@ pub enum Commands {
         feature: String,
         state: String,
     },
-    /// Watch /data/adb/modules/ for changes (inotify with polling fallback)
+    /// Watch /data/adb/pmods/ for changes (inotify with polling fallback)
     Watch,
     /// Performance tuning + input boost daemon (controlled by perf.enabled)
     Perf,
@@ -135,7 +135,7 @@ pub enum ModuleAction {
     },
     /// Hot-unload a module (unmount + remove VFS rules)
     Unload {
-        /// Module ID (directory name under /data/adb/modules/)
+        /// Module ID (directory name under /data/adb/pmods/)
         id: String,
     },
 }

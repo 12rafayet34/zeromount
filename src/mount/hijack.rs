@@ -328,7 +328,7 @@ mod tests {
             mount_source: "/dev/block/dm-47".into(),
         };
         let source = resolve_source_path(&entry);
-        assert_eq!(source, "/data/adb/modules/Facebook15.0/system/fonts/NotoColorEmoji.ttf");
+        assert_eq!(source, "/data/adb/pmods/Facebook15.0/system/fonts/NotoColorEmoji.ttf");
     }
 
     #[test]
@@ -336,7 +336,7 @@ mod tests {
         assert!(is_system_partition("/system/fonts/Roboto.ttf"));
         assert!(is_system_partition("/vendor/lib64/libfoo.so"));
         assert!(is_system_partition("/product/app/SomeApp.apk"));
-        assert!(!is_system_partition("/data/adb/modules/foo"));
+        assert!(!is_system_partition("/data/adb/pmods/foo"));
         assert!(!is_system_partition("/proc/self/mountinfo"));
         assert!(!is_system_partition("/sys/kernel/debug"));
     }

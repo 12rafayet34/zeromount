@@ -22,8 +22,8 @@ metamodule_hot_install() {
 	[ "$KSU" = true ] || return
 	[ -n "$MODID" ] || return
 
-	MODDIR_LIVE="/data/adb/modules/$MODID"
-	MODPATH_STAGED="/data/adb/modules_update/$MODID"
+	MODDIR_LIVE="/data/adb/pmods/$MODID"
+	MODPATH_STAGED="/data/adb/pmods_update/$MODID"
 	[ -d "$MODDIR_LIVE" ] && [ -d "$MODPATH_STAGED" ] || return
 
 	busybox rm -rf "$MODDIR_LIVE"

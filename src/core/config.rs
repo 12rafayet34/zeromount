@@ -995,15 +995,15 @@ mod tests {
     fn brene_csv_fields() {
         let mut config = ZeroMountConfig::default();
         config
-            .set("brene.custom_sus_paths", "/data/adb/modules,/data/local/tmp")
+            .set("brene.custom_sus_paths", "/data/adb/pmods,/data/local/tmp")
             .unwrap();
         assert_eq!(
             config.brene.custom_sus_paths,
-            vec!["/data/adb/modules", "/data/local/tmp"]
+            vec!["/data/adb/pmods", "/data/local/tmp"]
         );
         assert_eq!(
             config.get("brene.custom_sus_paths").unwrap(),
-            "/data/adb/modules,/data/local/tmp"
+            "/data/adb/pmods,/data/local/tmp"
         );
     }
 

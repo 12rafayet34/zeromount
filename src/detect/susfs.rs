@@ -54,7 +54,7 @@ pub fn probe_susfs() -> Result<CapabilityFlags> {
     caps.external_susfs_module = external_module;
     caps.susfs_binary_found = binary_found;
 
-    // SukiSU/ReSukiSU bundle ksu_susfs in the manager — no external module needed
+    // SukiSU/ReSukiSU bundle susfs in the manager — no external module needed
     let sukisu = std::env::var("KSU_SUKISU").map(|v| v == "true").unwrap_or(false);
 
     caps.susfs_mode = if kernel_has_susfs
@@ -82,14 +82,14 @@ fn module_is_active(module_dir: &Path) -> bool {
 }
 
 fn detect_susfs4ksu_active() -> bool {
-    let base = Path::new("/data/adb/modules");
+    let base = Path::new("/data/adb/pmods");
     ["susfs4ksu", "susfs4ksu_next"]
         .iter()
         .any(|id| module_is_active(&base.join(id)))
 }
 
 fn detect_brene_active() -> bool {
-    module_is_active(Path::new("/data/adb/modules/brene"))
+    module_is_active(Path::new("/data/adb/pmods/brene"))
 }
 
 // susfs4ksu wins if both somehow active (BRENE disables susfs4ksu on install)
@@ -117,10 +117,10 @@ fn find_susfs_binary() -> Option<PathBuf> {
 
     // Fallback: check common paths
     let fallback_paths = [
-        "/data/adb/ksu/bin/ksu_susfs",
-        "/data/adb/ap/bin/ksu_susfs",
-        "/data/adb/ksu/bin/susfs",
-        "/data/adb/modules/meta-zeromount/ksu_susfs",
+        "/data/adb/dusk/t2v9q/susfs",
+        "/data/adb/ap/bin/susfs",
+        "/data/adb/dusk/t2v9q/susfs",
+        "/data/adb/pmods/meta-zeromount/susfs",
     ];
 
     for path in &fallback_paths {
